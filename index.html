@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Kibernetinės higienos mokymai – QR simuliacija</title>
+<!-- Versija: v1 · Mokomoji simuliacija SBA kibernetinės higienos kursui. Nieko neįdiegia, nieko nerenka, jokių duomenų nesiunčia. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#7a0010;color:#fff;font:16px/1.5 Consolas,"Courier New",monospace}
+.in{max-width:760px;margin:0 auto;padding:clamp(20px,6vw,48px) 20px 60px}
+h1{font:700 clamp(28px,8vw,46px)/1.05 Arial,sans-serif;margin:14px 0}
+.clock{font:700 clamp(46px,14vw,84px)/1 Consolas,monospace;color:#ffd400;margin:10px 0 4px;letter-spacing:2px}
+.logx{white-space:pre-wrap;background:#2a0006;padding:12px;height:150px;overflow:hidden;font-size:13px;margin:16px 0;color:#ff9aa6}
+.pay{background:#000;padding:14px;font-size:15px;word-break:break-all}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+button{min-height:48px;padding:0 20px;font:700 16px Arial,sans-serif;border:2px solid #fff;background:#fff;color:#7a0010;border-radius:4px;cursor:pointer}
+button.alt{background:transparent;color:#fff}
+#rev{background:#fff;color:#000;font-family:Arial,sans-serif;border-top:8px solid #8EC859;padding:24px;margin-top:20px}
+#rev[hidden]{display:none}
+#rev h2{font:700 28px/1.1 Arial,sans-serif;margin:0 0 10px}
+#rev li{margin:6px 0}
+#rev .ok{background:#8EC859;border-color:#8EC859;color:#000}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="in">
+  <svg viewBox="0 0 120 120" width="90" height="90" aria-hidden="true"><rect x="22" y="52" width="76" height="58" rx="8" fill="#ffd400"/><path d="M38 52 V36 a22 22 0 0 1 44 0 V52" fill="none" stroke="#ffd400" stroke-width="12"/><circle cx="60" cy="78" r="9" fill="#7a0010"/><rect x="56" y="80" width="8" height="18" fill="#7a0010"/></svg>
+  <h1>JŪSŲ ĮRENGINYS UŽŠIFRUOTAS</h1>
+  <p>Visos Jūsų nuotraukos, dokumentai, kontaktai ir paskyrų slaptažodžiai užšifruoti karine šifravimo technologija. Atkurti juos galime tik mes.</p>
+  <p>Sumokėkite <b>1000 EUR</b> kriptovaliuta. Jei per nurodytą laiką nesumokėsite – iššifravimo raktas bus sunaikintas, o Jūsų duomenys paskelbti internete.</p>
+  <div class="clock" id="clock">23:59:59</div><div>iki duomenų sunaikinimo</div>
+  <div class="logx" id="log"></div>
+  <div class="pay">Mokėjimo adresas: bc1q-MOKYMAI-TAI-NETIKRAS-ADRESAS-0000</div>
+  <div class="row"><button type="button" id="pay">Mokėti 1000 EUR</button><button type="button" class="alt" id="what">Ką daryti?</button></div>
+  <div id="rev" hidden>
+    <h2>Ramiai – tai mokomoji simuliacija</h2>
+    <p>Jūsų telefonui nieko nenutiko: niekas nebuvo užšifruotas, nieko neįdiegta ir jokių duomenų niekur neišsiųsta. Bet tikras užpuolikas galėjo pasinaudoti šia akimirka.</p>
+    <p><b>Kas nutiko?</b></p>
+    <ul><li>Nuskenavote nežinomą QR kodą iš viešai pakabinto plakato.</li><li>„Nemokamai“ ir „tik šiandien“ – klasikinis masalas.</li><li>Prieš atidarydami nepatikrinote, kokį adresą rodo telefono kamera.</li></ul>
+    <p><b>Ką daryti, jei taip nutiktų iš tikrųjų?</b></p>
+    <ul><li><b>Nemokėkite</b> – sumokėjus duomenų niekas negarantuoja.</li><li>Išjunkite Wi-Fi ir mobiliuosius duomenis, nieko daugiau nespauskite.</li><li>Nedelsdami praneškite savo IT pagalbai.</li><li>Pamatę tokį plakatą darbe – nuplėškite ir praneškite IT.</li></ul>
+    <p style="color:#555;font-size:14px">SBA grupės kibernetinės higienos mokymai · simuliacija v1</p>
+    <div class="row"><button type="button" class="ok" id="again">Pamatyti dar kartą</button></div>
+  </div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const F=['DCIM/IMG_2041.jpg','DCIM/IMG_2042.jpg','Documents/Sutartis_2026.pdf','WhatsApp/Media/VID_0193.mp4','Download/Atlyginimai.xlsx','Contacts/kontaktai.vcf','DCIM/IMG_2107.heic','Documents/Pasas_skenuotas.pdf','Signal/backup.db','Outlook/cache.dat','Pictures/Atostogos/IMG_88.jpg','Notes/slaptazodziai.txt'];
+let t1=0,t2=0,t3=0;
+function start(){
+  $('#rev').hidden=true;let left=24*3600-1,i=0;$('#log').textContent='';
+  const tick=()=>{const h=String(Math.floor(left/3600)).padStart(2,'0'),m=String(Math.floor(left%3600/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('#clock').textContent=h+':'+m+':'+s;left--};
+  tick();clearInterval(t1);t1=setInterval(tick,1000);
+  clearInterval(t2);t2=setInterval(()=>{const f=F[i%F.length];$('#log').textContent=('užšifruojama: /storage/'+f+'  →  '+f.split('/').pop()+'.locked\n'+$('#log').textContent).slice(0,1500);i++},350);
+  clearTimeout(t3);t3=setTimeout(reveal,12000);window.scrollTo(0,0);
+}
+function reveal(){clearTimeout(t3);clearInterval(t2);$('#rev').hidden=false;$('#rev').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#pay').addEventListener('click',reveal);$('#what').addEventListener('click',reveal);$('#again').addEventListener('click',start);
+start();
+}
+</script>
+</body>
+</html>
