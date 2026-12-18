@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Kibernetinės higienos mokymai – QR simuliacija</title>
-<!-- Versija: v1 · Mokomoji simuliacija SBA kibernetinės higienos kursui. Nieko neįdiegia, nieko nerenka, jokių duomenų nesiunčia. -->
+<!-- Versija: v2 · Mokomoji simuliacija SBA kibernetinės higienos kursui. Nieko neįdiegia, nieko nerenka, jokių duomenų nesiunčia. -->
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#7a0010;color:#fff;font:16px/1.5 Consolas,"Courier New",monospace}
@@ -42,7 +42,7 @@ button.alt{background:transparent;color:#fff}
     <ul><li>Nuskenavote nežinomą QR kodą iš viešai pakabinto plakato.</li><li>„Nemokamai“ ir „tik šiandien“ – klasikinis masalas.</li><li>Prieš atidarydami nepatikrinote, kokį adresą rodo telefono kamera.</li></ul>
     <p><b>Ką daryti, jei taip nutiktų iš tikrųjų?</b></p>
     <ul><li><b>Nemokėkite</b> – sumokėjus duomenų niekas negarantuoja.</li><li>Išjunkite Wi-Fi ir mobiliuosius duomenis, nieko daugiau nespauskite.</li><li>Nedelsdami praneškite savo IT pagalbai.</li><li>Pamatę tokį plakatą darbe – nuplėškite ir praneškite IT.</li></ul>
-    <p style="color:#555;font-size:14px">SBA grupės kibernetinės higienos mokymai · simuliacija v1</p>
+    <p style="color:#555;font-size:14px">SBA grupės kibernetinės higienos mokymai · simuliacija v2</p>
     <div class="row"><button type="button" class="ok" id="again">Pamatyti dar kartą</button></div>
   </div>
 </div>
@@ -50,12 +50,20 @@ button.alt{background:transparent;color:#fff}
 {
 const $=s=>document.querySelector(s);
 const F=['DCIM/IMG_2041.jpg','DCIM/IMG_2042.jpg','Documents/Sutartis_2026.pdf','WhatsApp/Media/VID_0193.mp4','Download/Atlyginimai.xlsx','Contacts/kontaktai.vcf','DCIM/IMG_2107.heic','Documents/Pasas_skenuotas.pdf','Signal/backup.db','Outlook/cache.dat','Pictures/Atostogos/IMG_88.jpg','Notes/slaptazodziai.txt'];
+
+const TX={en:{t:'Cyber hygiene training – QR simulation',h1:'YOUR DEVICE HAS BEEN ENCRYPTED',p1:'All your photos, documents, contacts and account passwords have been encrypted with military-grade encryption. Only we can restore them.',p2:'Pay <b>EUR 1000</b> in cryptocurrency. If you don\'t pay in time, the decryption key will be destroyed and your data published online.',left:'until your data is destroyed',pay:'Payment address: bc1q-TRAINING-THIS-IS-A-FAKE-ADDRESS-0000',b1:'Pay EUR 1000',b2:'What should I do?',enc:'encrypting',
+rev:'<h2>Relax – this is a training simulation</h2><p>Nothing has happened to your phone: nothing was encrypted, nothing installed and no data was sent anywhere. But a real attacker could have used this moment.</p><p><b>What happened?</b></p><ul><li>You scanned an unknown QR code from a public poster.</li><li>"Free" and "today only" – classic bait.</li><li>You didn\'t check the address the phone camera showed before opening it.</li></ul><p><b>What to do if it happened for real?</b></p><ul><li><b>Don\'t pay</b> – paying guarantees nothing.</li><li>Turn off Wi-Fi and mobile data, don\'t tap anything else.</li><li>Report to IT immediately: it@sba.lt.</li><li>If you see such a poster at work – take it down and tell IT.</li></ul><p style="color:#555;font-size:14px">SBA Group cyber hygiene training · simulation v2</p>',again:'See it again'},
+ru:{t:'Обучение кибергигиене – QR-симуляция',h1:'ВАШЕ УСТРОЙСТВО ЗАШИФРОВАНО',p1:'Все ваши фото, документы, контакты и пароли от аккаунтов зашифрованы военным шифрованием. Восстановить их можем только мы.',p2:'Заплатите <b>1000 EUR</b> в криптовалюте. Если не заплатите вовремя – ключ расшифровки будет уничтожен, а ваши данные опубликованы в интернете.',left:'до уничтожения данных',pay:'Адрес оплаты: bc1q-OBUCHENIE-ETO-PODDELNYJ-ADRES-0000',b1:'Заплатить 1000 EUR',b2:'Что делать?',enc:'шифруется',
+rev:'<h2>Спокойно – это учебная симуляция</h2><p>С вашим телефоном ничего не случилось: ничего не зашифровано, ничего не установлено, никакие данные никуда не отправлены. Но настоящий злоумышленник мог бы воспользоваться этим моментом.</p><p><b>Что произошло?</b></p><ul><li>Вы отсканировали неизвестный QR-код с плаката в общественном месте.</li><li>«Бесплатно» и «только сегодня» – классическая приманка.</li><li>Вы не проверили адрес, который показала камера телефона.</li></ul><p><b>Что делать, если это случится на самом деле?</b></p><ul><li><b>Не платите</b> – оплата ничего не гарантирует.</li><li>Выключите Wi-Fi и мобильные данные, больше ничего не нажимайте.</li><li>Немедленно сообщите в ИТ: it@sba.lt.</li><li>Увидев такой плакат на работе – снимите его и сообщите в ИТ.</li></ul><p style="color:#555;font-size:14px">Обучение кибергигиене группы SBA · симуляция v2</p>',again:'Посмотреть ещё раз'}};
+const L=new URLSearchParams(location.search).get('l');let ENC='užšifruojama';
+if(TX[L]){const x=TX[L];document.documentElement.lang=L;document.title=x.t;$('h1').textContent=x.h1;const ps=document.querySelectorAll('.in > p');ps[0].textContent=x.p1;ps[1].innerHTML=x.p2;$('#clock').nextElementSibling.textContent=x.left;$('.pay').textContent=x.pay;$('#pay').textContent=x.b1;$('#what').textContent=x.b2;
+ const btn=$('#again');btn.textContent=x.again;const rv=$('#rev');rv.innerHTML=x.rev+'<div class="row"></div>';rv.querySelector('.row').append(btn);rv.querySelector('.row').lastChild.className='ok';ENC=x.enc}
 let t1=0,t2=0,t3=0;
 function start(){
   $('#rev').hidden=true;let left=24*3600-1,i=0;$('#log').textContent='';
   const tick=()=>{const h=String(Math.floor(left/3600)).padStart(2,'0'),m=String(Math.floor(left%3600/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');$('#clock').textContent=h+':'+m+':'+s;left--};
   tick();clearInterval(t1);t1=setInterval(tick,1000);
-  clearInterval(t2);t2=setInterval(()=>{const f=F[i%F.length];$('#log').textContent=('užšifruojama: /storage/'+f+'  →  '+f.split('/').pop()+'.locked\n'+$('#log').textContent).slice(0,1500);i++},350);
+  clearInterval(t2);t2=setInterval(()=>{const f=F[i%F.length];$('#log').textContent=(ENC+': /storage/'+f+'  →  '+f.split('/').pop()+'.locked\n'+$('#log').textContent).slice(0,1500);i++},350);
   clearTimeout(t3);t3=setTimeout(reveal,12000);window.scrollTo(0,0);
 }
 function reveal(){clearTimeout(t3);clearInterval(t2);$('#rev').hidden=false;$('#rev').scrollIntoView({behavior:'smooth',block:'start'})}
